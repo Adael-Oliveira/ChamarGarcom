@@ -173,3 +173,15 @@ n6:[
  {d:2.4,bg:'light',html:brand()+H('E no caixa, aparece<br>na <span class="o">fila do painel</span>',230,'s')+laptop(B2.dpainel,40,700,'1,1.6','30% 62%')},
  {...END2('dark')}]
 });
+// ===== Semana 3 =====
+// n7: duas mesas chamam ao mesmo tempo — quem foi primeiro? (salão ilustrado Boteco da Esquina + karaokê, painel fila, relógio fila; fundo teal)
+const salaoN=(top,ppl,extra,name,a,nums)=>salao(top,ppl,extra,name,a).replace(/<span class="tn">(\d)<\/span>/g,(m,n)=>`<span class="tn">${nums[+n-1]}</span>`);
+Object.assign(R,{
+n7:[
+ {d:3.4,bg:'teal',html:brand()+kara('Duas mesas chamam *juntas*. Quem chegou *primeiro?*',230,0,2.6)+salaoN(720,[{...P0,wave:.2,open:1},{...P2,wave:.5,open:1}],
+   waiter(440,330,false)+bub2('Aqui!',150,170,.5)+bub2('Moço!',830,170,.8)+`<div class="abs" style="left:500px;top:250px;font:800 130px/1 B;color:#ffd166" data-pop="1.4">?</div>`,'Boteco da Esquina','',[4,5,12])+S('E o garçom: vou em qual? 😵',1680,'c','data-in="1.8"')},
+ {d:3.2,bg:'teal',html:brand()+kara('No *painel* do caixa, a fila já vem *em* *ordem*.',230,0,2.0)+tablet(B2.dpainel,40,620,'1.35,1.7','28% 52%')+pill('Mais antiga primeiro ✓',230,1400,1.6,'w')},
+ {d:2.8,bg:'teal',html:brand()+kara('No *relógio* também, com o *tempo* de cada uma.',230,0,2.0)+`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" data-buzz="0.3,1.3">${watch([[A_.wfila]],260,700,'data-in=".1"')}</div>`+ring(.1).replace(`top:${WS.top-26}px`,`top:${WS.top-86}px`)},
+ {d:2.4,bg:'teal',html:brand()+kara('Ninguém fura a *fila*. *Garçom* *a* *caminho* ✓',230,0,1.6)+phone([[A_.bcaminho]],260,560)},
+ {...END2('teal')}]
+});
