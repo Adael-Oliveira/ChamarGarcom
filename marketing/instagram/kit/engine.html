@@ -80,6 +80,28 @@
 .bigclock{position:absolute;left:0;right:0;text-align:center;font:800 220px/1 B;letter-spacing:-.05em}
 .cnt{position:absolute;right:60px;top:80px;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:#ffb020;color:#15171c;font:800 80px/1 B}
 .li{position:absolute;left:70px;right:70px;font:800 70px/1.1 B;letter-spacing:-.04em}
+/* semana 4: fundos e componentes novos */
+#v.bg-plum{background:radial-gradient(1100px 1000px at 50% 30%,#4b2a6e,#150a22 75%)}#v.bg-plum .o,#v.bg-plum .kara span.on.k{color:#ffc14d}
+#v.bg-coffee{background:radial-gradient(1100px 1000px at 50% 30%,#5c3b25,#1d1109 75%)}#v.bg-coffee .o{color:#ffcf7a}
+#v.bg-mint{background:linear-gradient(180deg,#e9f8f0,#c6ecd9);color:#0f2a1e}#v.bg-mint .o{color:#0b7a4b}#v.bg-mint .brand b{color:#0b7a4b}
+#v.bg-berry{background:linear-gradient(160deg,#ff6b8b,#b0174f)}#v.bg-berry .o{color:#ffe08a}#v.bg-berry .brand b{color:#ffe08a}
+#v.bg-sand{background:linear-gradient(180deg,#fbf1de,#efd9b2);color:#2a1d10}#v.bg-sand .o{color:#c2410c}#v.bg-sand .brand b{color:#c2410c}
+#v.bg-navy .kara span.on.k{color:#ffc04a}
+.printer{position:absolute;width:640px;height:190px;border-radius:40px;background:linear-gradient(180deg,#3a3d44,#22242a);box-shadow:0 40px 80px rgba(0,0,0,.45);z-index:3}
+.printer:after{content:"";position:absolute;left:90px;right:90px;bottom:34px;height:18px;border-radius:9px;background:#0b0c0f}
+.printer i{position:absolute;right:46px;top:40px;width:22px;height:22px;border-radius:50%;background:#3ddc84;box-shadow:0 0 18px #3ddc84}
+.tclip{position:absolute;width:520px;overflow:hidden}
+.ticket{position:relative;width:480px;margin:0 20px;background:#fffdf7;color:#15171c;font:700 38px/1.35 'Courier New',monospace;padding:40px 38px 60px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.ticket hr{border:0;border-top:4px dashed #15171c;margin:16px 0}.ticket .big{font:800 54px/1.1 B;letter-spacing:-.02em}
+.steps{position:absolute;left:120px;right:120px}
+.steps .st{display:flex;align-items:center;gap:30px;padding:26px 0;font:700 58px/1 O;opacity:.35}
+.steps .st b{flex:none;display:grid;place-items:center;width:96px;height:96px;border-radius:50%;border:6px solid currentColor;font:800 48px/1 B}
+.steps .st.on{opacity:1}.steps .st.on b{background:#0b7a4b;border-color:#0b7a4b;color:#fff}
+.sw{position:absolute;width:190px;height:106px;border-radius:53px;background:#c9ccd2;transition:none}.sw i{position:absolute;left:10px;top:10px;width:86px;height:86px;border-radius:50%;background:#fff;box-shadow:0 6px 12px rgba(0,0,0,.25)}
+.sw.on{background:#22a35a}.sw.on i{left:94px}
+.qbox{position:absolute;left:70px;right:70px;padding:44px 50px;border-radius:40px;background:#fff;color:#15171c;font:700 62px/1.18 O;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.qbox small{display:block;font:700 34px/1 O;opacity:.5;margin-bottom:20px}
+.plate{position:absolute;font-size:110px;line-height:1}
 </style></head><body><div id="v"></div>
 <script>
 const HANDP='<path d="M12.5 31 L12.5 38 A11.5 11.5 0 0 0 33.5 44 L38 36.5"/><path d="M19 33 L24.5 21.5"/><path d="M25.5 36 L31 25"/><path d="M32 38.5 L36.5 30"/><path d="M40 16.5 A9 9 0 0 1 47.5 25" stroke-width="4"/><path d="M43 8.5 A17 17 0 0 1 56 22" stroke-width="4"/>';
@@ -116,6 +138,7 @@ function render(t){let i=SHOTS.findIndex(s=>t>=s.t0&&t<s.t0+s.d);if(i<0)i=SHOTS.
   if(D.kara){const [a,b]=D.kara.split(',').map(Number);const sp=e.querySelectorAll('span');const n=Math.floor(sp.length*Math.max(0,Math.min(1,(lt-a)/(b-a)))+(lt>=a?1:0));sp.forEach((x,k)=>x.classList.toggle('on',k<n))}
   if(D.count){const [a,b,v0,v1]=D.count.split(',').map(Number);e.textContent=Math.max(v1,Math.ceil(v0+(v1-v0)*Math.max(0,Math.min(1,(lt-a)/(b-a)))))}
   if(D.stamp!==undefined){const p=(lt-D.stamp)/.3;if(p<0)op=0;else{sc*=p>=1?1:2.2-1.2*E('o',p)}}
+  if(D.cls){const [a,c]=D.cls.split(',');e.classList.toggle(c,lt>=+a)}
   e.style.opacity=op;e.style.transform=`translate(${tx}px,${ty}px) scale(${sc}) rotate(${rot}deg) ${D.base||''}`});}
 </script>
 <script>REELDEFS</script></body></html>

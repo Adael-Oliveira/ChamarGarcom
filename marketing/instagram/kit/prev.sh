@@ -1,0 +1,3 @@
+# prévias: um quadro perto do fim de cada cena. uso: bash prev.sh q1
+id=$1; fr=$(node -e "const fs=require('fs');const hand=()=>'';const brand=()=>'';eval(fs.readFileSync('defs.js','utf8')+';let a=0,o=[];for(const s of R[\"$id\"]){o.push(+(a+s.d*.8).toFixed(2));a+=s.d}console.log(o.join(\",\"))')")
+node rend.cjs $id --frames $fr && ffmpeg -v error -y $(for t in ${fr//,/ }; do echo -i chk-$id-$t.jpg; done) -filter_complex "$(n=0; for t in ${fr//,/ }; do printf "[$n]scale=270:-1[v$n];"; n=$((n+1)); done; for k in $(seq 0 $((n-1))); do printf "[v$k]"; done; echo "hstack=$n")" chk/$id.jpg && rm chk-$id-*.jpg

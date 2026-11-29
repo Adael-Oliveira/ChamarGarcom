@@ -185,3 +185,72 @@ n7:[
  {d:2.4,bg:'teal',html:brand()+kara('Ninguém fura a *fila*. *Garçom* *a* *caminho* ✓',230,0,1.6)+phone([[A_.bcaminho]],260,560)},
  {...END2('teal')}]
 });
+// ===== Semana 4: cardápio digital com pedidos (telas novas p-*, d-pedidos*, m-pedidos) =====
+const C4={pMesa:'ASSET:p-mesa.jpg',pCard:'ASSET:p-cardapio.jpg',pItem:'ASSET:p-item.jpg',pCardS:'ASSET:p-cardapio-sacola.jpg',pSac:'ASSET:p-sacola.jpg',pEnv:'ASSET:p-enviado.jpg',pPronto:'ASSET:p-pronto.jpg',pAg:'ASSET:p-aguardando.jpg',
+ dPed:'ASSET:d-pedidos.jpg',dPedA:'ASSET:d-pedidos-aprovar.jpg',dCardA:'ASSET:d-cardapio-aprovar.jpg',mPed:'ASSET:m-pedidos.jpg',
+ vinho:'ASSET:c-vinho-caminho.jpg',carvao:'ASSET:c-carvao-caminho.jpg',wfila:'ASSET:w-e-fila.png',wcam12:'ASSET:w-g-caminho12.png',wconta:'ASSET:w-d-conta12.png',dpainel:'ASSET:d-painel.jpg',b6m:'ASSET:c-bistro-6-menu.jpg',b6c:'ASSET:c-bistro-6-conta.jpg'};
+// comanda saindo da impressora: x,y = topo da impressora; linhas = html do papel
+const printer=(x,y,lines,t0=.4,t1=2.4)=>`<div class="tclip" style="left:${x+60}px;top:${y+150}px;height:760px"><div class="ticket" data-slide="0,-760,0,0,${t0},${t1}">${lines}</div></div><div class="printer" style="left:${x}px;top:${y}px"><i></i></div>`;
+const steps=(top,items,ts)=>`<div class="steps" style="top:${top}px">${items.map((t,k)=>`<div class="st" data-cls="${ts[k]},on"><b>${k+1}</b>${t}</div>`).join('')}</div>`;
+const sw=(x,y,t)=>`<div class="sw" style="left:${x}px;top:${y}px" data-cls="${t},on" data-punch="${t}"><i></i></div>`;
+const plateW=(x,top,attrs)=>`<div class="abs" style="left:${x}px;top:${top}px;width:240px;height:460px" ${attrs}>${waiter(0,0,false)}<div class="plate" style="left:120px;top:150px">🍲</div></div>`;
+Object.assign(R,{
+// q1: NOVIDADE — o cliente pede pelo cardápio da mesa (sequência real: cardápio → item → sacola → enviado)
+q1:[
+ {d:2.2,bg:'plum',html:brand()+`<div class="glow" style="left:90px;top:420px;width:900px;height:900px"></div>`+H('Novidade<br>no <span class="o">Acenai</span> 🎉',560,'c xl','data-punch="0"')+pill('🍲 Cardápio digital com pedido',150,1000,.7,'w')},
+ {d:3.0,bg:'plum',html:brand()+H('O cliente <span class="o">escolhe</span><br>pelo celular',230,'c s')+phone([[C4.pCard],[C4.pItem,1.5]],260,560,'data-in=".1"',tap(40,79,1.2))},
+ {d:2.8,bg:'plum',html:brand()+H('Monta a <span class="o">sacola</span>…',230,'c s')+phone([[C4.pItem],[C4.pCardS,.9],[C4.pSac,2.0]],260,560,'',tap(68,95,.6)+tap(50,95,1.7))},
+ {d:2.6,bg:'plum',html:brand()+H('…e envia direto<br>pra <span class="o">cozinha</span> ✓',230,'c s')+phone([[C4.pSac],[C4.pEnv,1.0]],260,560,'',tap(50,95,.7))},
+ {...END2('plum')}],
+// q2: POV você é a cozinha — comanda saindo da impressora + central Pedidos
+q2:[
+ {d:2.6,bg:'coffee',html:brand()+H('<span class="o">POV:</span> você é<br>a cozinha 👨‍🍳',300,'c','data-in="0"')+`<div class="bigclock" style="top:700px" data-in=".3">19:48</div>`+S('sexta-feira, casa cheia',950,'c','data-in=".5"')+`<div class="abs" style="left:0;right:0;top:1150px;text-align:center;font-size:200px" data-pop="1.0">🔥</div>`},
+ {d:3.4,bg:'coffee',html:brand()+H('A comanda<br><span class="o">sai sozinha</span> 🖨️',230,'c s')+printer(220,560,`<div class="big">PEDIDO Nº 4</div>MESA 3 · 19:48<hr>1x Moqueca de peixe<br>2x Chope<hr>Total R$ 157,00`)+S('Impressora térmica Bluetooth (opcional)',1600,'c','data-in="2.2"')},
+ {d:3.0,bg:'coffee',html:brand()+H('E aparece na central,<br><span class="o">na hora</span>',230,'c s')+tablet(C4.dPed,40,640,'1.15,1.9','14% 66%')+pill('Pedido nº 4 · Mesa 3',230,1380,1.2,'w')},
+ {d:2.4,bg:'coffee',html:brand()+H('Ninguém precisou<br><span class="o">anotar</span> 📝',230,'c s')+phone([[C4.pPronto]],260,560)},
+ {...END2('coffee')}],
+// q3: "Será que a cozinha recebeu?" — máquina de escrever + etapas do pedido
+q3:[
+ {d:2.6,bg:'mint',html:brand()+`<div class="qbox" style="top:560px" data-pop="0"><small>Cliente, mesa 3</small><span data-type=".2,1.8">Será que a cozinha recebeu meu pedido?</span></div>`+`<div class="abs" style="left:0;right:0;top:1120px;text-align:center;font-size:220px" data-pop="1.9">🤔</div>`},
+ {d:3.0,bg:'mint',html:brand()+H('No Acenai, ele<br><span class="o">acompanha</span>:',230,'c s')+steps(620,['Recebido','Em preparo','Pronto'],[.4,1.2,2.0])+S('direto na página da mesa',1260,'c','data-in="2.2"')},
+ {d:3.0,bg:'mint',html:brand()+H('Do <span class="o">recebido</span><br>ao <span class="o">pronto</span> ✓',230,'c s')+phone([[C4.pEnv],[C4.pPronto,1.4]],260,560)+`<i data-pop="1.4"></i>`},
+ {d:2.4,bg:'mint',html:brand()+H('E o garçom leva<br>até a <span class="o">mesa</span> 🍲',230,'c s')+salaoN(760,[P0,{...P1,open:1},P2],plateW(1080,330,'data-slide="0,0,-640,0,0,2.2" data-walk="0,2.2"'),'Bistrô do Porto','',[1,3,5])},
+ {...END2('mint')}],
+// q4: o garçom não precisa… (lista numerada) — ele continua levando o prato
+q4:[
+ {d:2.0,bg:'berry',html:brand()+H('Com o Acenai,<br>o garçom<br><span class="o">não precisa:</span>',520,'c','data-punch="0"')},
+ {d:2.6,bg:'berry',html:brand()+`<div class="num" style="left:70px;top:230px" data-pop="0">1</div><div class="hl s" style="top:236px;left:210px" data-in=".1">anotar o pedido 📝</div>`+S('O pedido da mesa chega no celular dele.',420,'','data-in=".4"')+phone([[C4.mPed]],260,640,'data-in=".2"')},
+ {d:2.6,bg:'berry',html:brand()+`<div class="num" style="left:70px;top:230px" data-pop="0">2</div><div class="hl s" style="top:236px;left:210px" data-in=".1">adivinhar quem<br>chamou 🙋</div>`+S('A fila vem em ordem de chegada.',480,'','data-in=".4"')+`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" data-buzz=".6,1.6">${watch([[C4.wfila]],260,720,'data-in=".2"')}</div>`},
+ {d:2.6,bg:'berry',html:brand()+`<div class="num" style="left:70px;top:230px" data-pop="0">3</div><div class="hl s" style="top:240px;left:210px;font-size:70px" data-in=".1">ir ao caixa saber<br>quem pediu a conta 🧾</div>`+S('O pedido de conta chega pra ele também.',480,'','data-in=".4"')+`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" data-buzz=".6,1.6">${watch([[C4.wconta]],260,720,'data-in=".2"')}</div>`},
+ {d:2.4,bg:'berry',html:brand()+H('Mas continua<br>levando o prato,<br>com <span class="o">sorriso</span> 🙂',300,'c','data-in="0"')+plateW(420,900,'data-pop=".5"')},
+ {...END2('berry')}],
+// q5: salão ilustrado — o garçom volta da cozinha e olha o relógio (Cantina Bella)
+q5:[
+ {d:3.4,bg:'navy',html:brand()+kara('O garçom volta da *cozinha*… e três mesas *chamaram*.',230,0,2.6)+salaoN(720,[{...P0,wave:.5,open:1},{...P1,wave:1.0,open:1},{...P2,wave:1.5,open:1}],
+   waiter(1100,330,false,'data-slide="0,0,-640,0,0,1.6" data-walk="0,1.6"')+bub2('🔔',150,170,.5)+bub2('🔔',510,170,1.0)+bub2('🔔',870,170,1.5),'Cantina Bella','',[3,7,9])},
+ {d:3.0,bg:'navy',html:brand()+kara('Uma olhada no *pulso*: a fila em *ordem*.',230,0,2.0)+`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" data-buzz="0.2,1.4">${watch([[C4.wfila]],260,700,'data-in=".1"')}</div>`+ring(.1).replace(`top:${WS.top-26}px`,`top:${WS.top-86}px`)},
+ {d:2.8,bg:'navy',html:brand()+kara('Mesa 3 chamou *primeiro*. É pra lá que ele *vai*.',230,0,1.8)+watch([[C4.wfila]],260,700,'')+tapA(536,1084,.9)+pill('Mesa 3 primeiro ✓',300,1560,1.2,'w')},
+ {d:2.4,bg:'navy',html:brand()+kara('E o cliente já vê: *garçom* *a* *caminho* ✓',230,0,1.6)+phone([[C4.vinho]],260,560)},
+ {...END2('navy')}],
+// q6: happy hour lotado (Boteco da Esquina) — horas passando + central recebendo tudo
+q6:[
+ {d:2.4,bg:'dark',html:brand()+H('Happy hour 🍻',300,'c')+['18h','19h','20h'].map((h,k)=>`<div class="bigclock" style="top:620px;font-size:300px" data-show="${k*.7}" ${k<2?`data-hide="${k*.7+.7}"`:''} data-punch="${k*.7}">${h}</div>`).join('')+S('…e o boteco enchendo',1020,'c','data-in="1.4"')},
+ {d:3.2,bg:'dark',html:brand()+H('Na central,<br>chega <span class="o">tudo</span>:',230,'c s')+laptop(C4.dpainel,40,560,'1,1.25','30% 40%')+pill('🔔 Mesa 4 chamou o garçom',90,1280,.6,'w')+pill('🧾 Mesa 7 pediu a conta',90,1400,1.3,'w')+pill('🍲 Mesa 2: pedido novo',90,1520,2.0,'w')},
+ {d:2.8,bg:'dark',html:brand()+H('E o garçom vê<br>no <span class="o">celular</span> 📱',230,'c s')+phone([[C4.mPed]],260,560)},
+ {d:2.4,bg:'dark',html:brand()+H('E a mesa já vê:<br><span class="o">garçom a caminho</span> ✓',230,'c s')+phone([[C4.carvao]],260,560)},
+ {...END2('dark')}],
+// q7: almoço executivo — cronômetro regressivo + pedido + conta
+q7:[
+ {d:2.8,bg:'sand',html:brand()+H('Almoço de<br><span class="o">1 hora</span> ⏱️',300,'c')+`<div class="hl c" style="top:640px;font-size:260px" data-timer="0,2.8,3600,3420">60:00</div>`+S('e o relógio correndo…',960,'c','data-in=".8"')},
+ {d:2.8,bg:'sand',html:brand()+H('Pede pelo <span class="o">cardápio</span><br>assim que senta',230,'c s')+phone([[C4.pCard],[C4.pItem,1.4]],260,560,'data-in=".1"',tap(40,79,1.1))},
+ {d:2.6,bg:'sand',html:brand()+H('A conta?<br><span class="o">Um toque</span> 🧾',230,'c s')+phone([[C4.b6m],[C4.b6c,1.3]],260,560,'data-in=".1"',tap(16,92.6,1.0))},
+ {d:2.2,bg:'sand',html:brand()+H('Menos espera,<br><span class="o">mais almoço</span> 😉',600,'c','data-punch="0"')},
+ {...END2('sand')}],
+// q8: pergunta de dono — "e pedido de brincadeira?" → caixa confirma cada pedido
+q8:[
+ {d:2.8,bg:'wine',html:brand()+H('Pergunta de dono 🤔',300,'c s')+`<div class="qbox" style="top:560px" data-pop=".2"><small>E se…</small><span data-type=".4,2.0">alguém fizer um pedido de brincadeira?</span></div>`},
+ {d:3.2,bg:'wine',html:brand()+H('Liga o<br><span class="o">“caixa confirma”</span>',230,'c s')+sw(445,560,1.0)+laptop(C4.dCardA,40,800,'1.05,1.22','100% 14%','data-in=".1"')},
+ {d:3.0,bg:'wine',html:brand()+H('O pedido só vai pra<br>cozinha <span class="o">depois do OK</span>',230,'c s')+tablet(C4.dPedA,40,640,'1.2,1.9','12% 52%')+pill('✓ Aprovar e enviar à cozinha',130,1380,1.4,'w')},
+ {d:2.4,bg:'wine',html:brand()+H('Você decide<br>como <span class="o">funciona</span><br>na sua casa',380,'c','data-in="0"')+S('Dá até pra deixar os pedidos desligados e usar só a chamada.',860,'c','data-in=".7"')},
+ {...END2('wine')}]
+});
